@@ -15,8 +15,8 @@ struct record {
     int UNSAT_flag;
 };
 
-unsigned int current_record;
-struct record *records;
+extern unsigned int current_record;
+extern struct record *records;
 
 void init_direction();
 

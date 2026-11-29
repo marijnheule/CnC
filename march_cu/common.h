@@ -314,7 +314,7 @@ struct treeNode {
         rstackp--;      \
         restore_implication_arrays( *rstackp ); \
 	}
-int *clause_red_depth;
+extern int *clause_red_depth;
 
 #define POP_BACKTRACK_LOOKAHEAD_STACK \
 	{ \
@@ -365,132 +365,132 @@ int *clause_red_depth;
         --------------------------------------------------------------------------------------------------------------
 */
 
-char cubesFile[1024];
-char initFile[1024];
+extern char cubesFile[1024];
+extern char initFile[1024];
 
-unsigned int seed, hardLimit;
-int *trail, trailSize;
+extern unsigned int seed, hardLimit;
+extern int *trail, trailSize;
 
-int addIMP, addWFR, gah;
+extern int addIMP, addWFR, gah;
 
-int *clause_reduction;
-int *clause_SAT_flag;
-int **big_to_binary, *btb_size, *big_global_table;
+extern int *clause_reduction;
+extern int *clause_SAT_flag;
+extern int **big_to_binary, *btb_size, *big_global_table;
 
 #ifdef CUBE
-int conflicts;
-int assigned_th;
-double sum_th, factor_th;
-double free_th;
-int part_free;
-int nr_cubes;
-unsigned int cut_depth, cut_var, dynamic;
+extern int conflicts;
+extern int assigned_th;
+extern double sum_th, factor_th;
+extern double free_th;
+extern int part_free;
+extern int nr_cubes;
+extern unsigned int cut_depth, cut_var, dynamic;
 #endif
 
-int mode, sharp_mode, quiet_mode;
+extern int mode, sharp_mode, quiet_mode;
 
-char *cubeFile, *learnFile;
+extern char *cubeFile, *learnFile;
 
-int cweight;
-double downexp, fraction;
-unsigned int cubeLimit;
+extern int cweight;
+extern double downexp, fraction;
+extern unsigned int cubeLimit;
 
 #ifdef SUPER_LINEAR
 int subtree_size;
 #endif
 
-unsigned int sl_iter, dl_iter;
-float h_min, h_max, h_bin, h_dec;
+extern unsigned int sl_iter, dl_iter;
+extern float h_min, h_max, h_bin, h_dec;
 
-float *hiRank, *clause_weight, *hiSum;
-int kSAT_flag;
-int dist_acc_flag;
+extern float *hiRank, *clause_weight, *hiSum;
+extern int kSAT_flag;
+extern int dist_acc_flag;
 
 // used for big clauses and resolvent_look
-int *literal_list, **clause_list, *clause_length, **clause_set, *clause_database, *big_occ;
-int nrofbigclauses;
+extern int *literal_list, **clause_list, *clause_length, **clause_set, *clause_database, *big_occ;
+extern int nrofbigclauses;
 
-int target_rights, current_rights;
+extern int target_rights, current_rights;
 #ifdef CUT_OFF
 int *bins;
 #endif
 
-int *decisions;
-int jump_depth;
+extern int *decisions;
+extern int jump_depth;
 
-int percent;
-float *Rank;
-int Rank_trigger;
-float *diff, *_diff, *size_diff, *diff_tmp, *_diff_tmp, **diff_depth, *diff_table;
-int initial_freevars;
+extern int percent;
+extern float *Rank;
+extern int Rank_trigger;
+extern float *diff, *_diff, *size_diff, *diff_tmp, *_diff_tmp, **diff_depth, *diff_table;
+extern int initial_freevars;
 
-double percentage_forced;
+extern double percentage_forced;
 
 #ifdef COUNT_SAT
   int count_sat;
 #endif
 
-int *dpll_fixstackp, *end_fixstackp;
+extern int *dpll_fixstackp, *end_fixstackp;
 
-long long dl_possibility_counter, dl_actual_counter;
+extern long long dl_possibility_counter, dl_actual_counter;
 
-int *TernaryImpReduction;
+extern int *TernaryImpReduction;
 
-int tree_elements;
+extern int tree_elements;
 
 /* doublelook statistics */
-float DL_trigger, DL_trigger_sum;
-long long doublelook_count, doublelook_failed;
+extern float DL_trigger, DL_trigger_sum;
+extern long long doublelook_count, doublelook_failed;
 
-int bin_sat, bin_unsat;
-int non_tautological_equivalences;
+extern int bin_sat, bin_unsat;
+extern int non_tautological_equivalences;
 
 /* solver AND lookahead AND pre-selection */
-int **TernaryImp, *TernaryImpSize, *tmpTernaryImpSize;
-int *lookaheadArray, lookaheadArrayLength;
-int *bImp_satisfied;
-int *bImp_start;
+extern int **TernaryImp, *TernaryImpSize, *tmpTernaryImpSize;
+extern int *lookaheadArray, lookaheadArrayLength;
+extern int *bImp_satisfied;
+extern int *bImp_start;
 
-double *lengthWeight;
+extern double *lengthWeight;
 
-int *freevarsArray;
+extern int *freevarsArray;
 
 /* statistics */
-int nrofvars, nrofclauses, nrofceq, nroforigvars;
-int original_nrofvars, original_nrofclauses;
-int freevars, activevars, depth;
+extern int nrofvars, nrofclauses, nrofceq, nroforigvars;
+extern int original_nrofvars, original_nrofclauses;
+extern int freevars, activevars, depth;
 
-int **Ceq, **Veq, **VeqLUT, *CeqValues, *CeqSizes;
-int *CeqStamps;
-int *CeqDepends, *VeqDepends;
-int *VeqLength;
-int *eq_found;
+extern int **Ceq, **Veq, **VeqLUT, *CeqValues, *CeqSizes;
+extern int *CeqStamps;
+extern int *CeqDepends, *VeqDepends;
+extern int *VeqLength;
+extern int *eq_found;
 
 /* data structure */
-tstamp current_node_stamp;
-tstamp *timeAssignments, *node_stamps;
-int **Cv, *Clength, **BinaryImp, *BinaryImpLength;
+extern tstamp current_node_stamp;
+extern tstamp *timeAssignments, *node_stamps;
+extern int **Cv, *Clength, **BinaryImp, *BinaryImpLength;
 
 /* various stacks */
-int *rstack, *rstackp, rstackSize;
-int *look_fixstack, *look_fixstackp, look_fixstackSize;
-int *look_resstack, *look_resstackp, look_resstackSize;
-int *subsumestack,  *subsumestackp,  subsumestackSize;
-int *bieqstack,  *bieqstackp,  bieqstackSize;
-int *impstack,   *impstackp,   impstackSize;
+extern int *rstack, *rstackp, rstackSize;
+extern int *look_fixstack, *look_fixstackp, look_fixstackSize;
+extern int *look_resstack, *look_resstackp, look_resstackSize;
+extern int *subsumestack,  *subsumestackp,  subsumestackSize;
+extern int *bieqstack,  *bieqstackp,  bieqstackSize;
+extern int *impstack,   *impstackp,   impstackSize;
 
 /* lookahead */
-int *forced_literal_array, forced_literals;
-tstamp currentTimeStamp;
-int iterCounter;
+extern int *forced_literal_array, forced_literals;
+extern tstamp currentTimeStamp;
+extern int iterCounter;
 
-struct treeNode *treeArray;
+extern struct treeNode *treeArray;
 
 /* accounting */
-int nodeCount;
-long long lookAheadCount;
-int unitResolveCount;
-int necessary_assignments;
-int lookDead, mainDead;
+extern int nodeCount;
+extern long long lookAheadCount;
+extern int unitResolveCount;
+extern int necessary_assignments;
+extern int lookDead, mainDead;
 
 #endif
