@@ -9,8 +9,8 @@ struct assignment {
     int varnr;
 };
 
-struct assignment *assignment_array;
-int node_stamp, tree_stamp, changed;
+extern struct assignment *assignment_array;
+extern int node_stamp, tree_stamp, changed;
 
 void init_tree();
 void dispose_tree();
@@ -19,12 +19,12 @@ void create_tree_rec( int nrval );
 int calc_tree_size_rec( const int nrval );
 void looklist_rec( int nrval );
 
-int nrgiven;
-int minpos;
-int lastCTS;
+extern int nrgiven;
+extern int minpos;
+extern int lastCTS;
 
-int complement_value;
-int impgiven;
+extern int complement_value;
+extern int impgiven;
 
 #define ADD_INCOMING( __parent, __incoming ) \
 { \

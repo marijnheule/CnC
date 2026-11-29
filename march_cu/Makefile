@@ -13,6 +13,7 @@ march_cu: march.o \
 		distribution.o \
 		doublelook.o \
 		equivalence.o \
+		globals.o \
 		memory.o \
 		microsat.o \
 		lookahead.o \
